@@ -2,6 +2,8 @@
 
 Projet B3.2 CMS, E-commerce & Mobile (IRIS, Mastère 1).
 
-Groupe : (noms des 3 membres)
+Groupe 6:
+Rosalie-prisca ELABA-DOUA
+Totchegbe AWEKE
+Abdoulaye Cissé
 
-_README à compléter : lancement, captures, sources des images, API, sécurité, sauvegarde._
