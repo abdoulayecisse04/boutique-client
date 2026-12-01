@@ -1,0 +1,9 @@
+.env
+*.log
+.DS_Store
+Thumbs.db
+wp-admin/
+wp-includes/
+wp-content/plugins/
+wp-content/uploads/
+wp-*.php
