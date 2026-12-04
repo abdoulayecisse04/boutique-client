@@ -3,7 +3,7 @@
 Projet B3.2 CMS, E-commerce & Mobile (IRIS, Mastère 1 Info Dev).
 Client : librairie indépendante à Nantes (fictive). Tous les noms, adresses et e-mails sont fictifs.
 
-**Groupe** : [Prénom Nom], [Prénom Nom], [Prénom Nom]
+**Groupe** : Rosalie-prisca ELABA-DOUA, Totchegbe AWEKE , Adoulaye Cissé
 
 > Légende : les passages entre [crochets] sont à compléter.
 
