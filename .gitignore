@@ -1,9 +1,15 @@
+# secrets
 .env
-*.log
-.DS_Store
-Thumbs.db
+
+# se reinstalle : coeur de WordPress et extensions tierces
 wp-admin/
 wp-includes/
 wp-content/plugins/
 wp-content/uploads/
 wp-*.php
+
+# fichiers temporaires
+sauvegardes/*.tmp.sql
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,302 @@
+{
+  "info": {
+    "name": "Boutique Les Pages d'Erdre",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://pagesderdre.local"
+    },
+    {
+      "key": "cartToken",
+      "value": ""
+    },
+    {
+      "key": "nonce",
+      "value": ""
+    },
+    {
+      "key": "productId",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Lister les produits",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/wp-json/wc/store/v1/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "wp-json",
+            "wc",
+            "store",
+            "v1",
+            "products"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+              "const produits = pm.response.json();",
+              "pm.test(\"La liste contient des produits\", () => pm.expect(produits.length).to.be.above(0));",
+              "pm.test(\"Prix en centimes : currency_minor_unit vaut 2\", () => pm.expect(produits[0].prices.currency_minor_unit).to.eql(2));",
+              "const achetable = produits.find(p => p.type === \"simple\" && p.is_in_stock && p.is_purchasable);",
+              "pm.test(\"Un produit simple en stock existe\", () => pm.expect(achetable).to.not.be.undefined);",
+              "if (achetable) { pm.collectionVariables.set(\"productId\", achetable.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Lire le panier (recupere le Cart-Token)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/wp-json/wc/store/v1/cart",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "wp-json",
+            "wc",
+            "store",
+            "v1",
+            "cart"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"En-tete Cart-Token present\", () => pm.expect(pm.response.headers.has(\"Cart-Token\")).to.be.true);",
+              "pm.collectionVariables.set(\"cartToken\", pm.response.headers.get(\"Cart-Token\"));",
+              "if (pm.response.headers.has(\"Nonce\")) { pm.collectionVariables.set(\"nonce\", pm.response.headers.get(\"Nonce\")); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Ajouter un article",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cart-Token",
+            "value": "{{cartToken}}"
+          },
+          {
+            "key": "Nonce",
+            "value": "{{nonce}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/wp-json/wc/store/v1/cart/add-item",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "wp-json",
+            "wc",
+            "store",
+            "v1",
+            "cart",
+            "add-item"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": {{productId}},\n  \"quantity\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Le jeton Cart-Token est renvoye dans les en-tetes\", () => pm.expect(pm.response.headers.has(\"Cart-Token\")).to.be.true);",
+              "pm.test(\"Le panier contient au moins un article\", () => pm.expect(pm.response.json().items_count).to.be.above(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Renseigner l'adresse (livraison et facturation)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cart-Token",
+            "value": "{{cartToken}}"
+          },
+          {
+            "key": "Nonce",
+            "value": "{{nonce}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/wp-json/wc/store/v1/cart/update-customer",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "wp-json",
+            "wc",
+            "store",
+            "v1",
+            "cart",
+            "update-customer"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"billing_address\": {\n    \"first_name\": \"Jean\",\n    \"last_name\": \"Dupont\",\n    \"address_1\": \"12 rue de la Paix\",\n    \"city\": \"Nantes\",\n    \"postcode\": \"44000\",\n    \"country\": \"FR\",\n    \"email\": \"jean.dupont@exemple.test\",\n    \"phone\": \"0600000000\"\n  },\n  \"shipping_address\": {\n    \"first_name\": \"Jean\",\n    \"last_name\": \"Dupont\",\n    \"address_1\": \"12 rue de la Paix\",\n    \"city\": \"Nantes\",\n    \"postcode\": \"44000\",\n    \"country\": \"FR\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Au moins un mode de livraison est propose\", () => {",
+              "  const colis = pm.response.json().shipping_rates;",
+              "  pm.expect(colis[0].shipping_rates.length).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Valider la commande (virement)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cart-Token",
+            "value": "{{cartToken}}"
+          },
+          {
+            "key": "Nonce",
+            "value": "{{nonce}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/wp-json/wc/store/v1/checkout",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "wp-json",
+            "wc",
+            "store",
+            "v1",
+            "checkout"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"billing_address\": {\n    \"first_name\": \"Jean\",\n    \"last_name\": \"Dupont\",\n    \"address_1\": \"12 rue de la Paix\",\n    \"city\": \"Nantes\",\n    \"postcode\": \"44000\",\n    \"country\": \"FR\",\n    \"email\": \"jean.dupont@exemple.test\",\n    \"phone\": \"0600000000\"\n  },\n  \"shipping_address\": {\n    \"first_name\": \"Jean\",\n    \"last_name\": \"Dupont\",\n    \"address_1\": \"12 rue de la Paix\",\n    \"city\": \"Nantes\",\n    \"postcode\": \"44000\",\n    \"country\": \"FR\"\n  },\n  \"customer_note\": \"Commande de test Postman\",\n  \"payment_method\": \"bacs\",\n  \"payment_data\": []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+              "const commande = pm.response.json();",
+              "pm.test(\"Une commande est creee (order_id)\", () => pm.expect(commande.order_id).to.be.above(0));",
+              "pm.test(\"Statut de commande attendu\", () => pm.expect([\"pending\", \"on-hold\", \"processing\"]).to.include(commande.status));",
+              "pm.collectionVariables.set(\"orderId\", commande.order_id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Lire les commandes SANS cle (doit etre refuse)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/wp-json/wc/v3/orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "wp-json",
+            "wc",
+            "v3",
+            "orders"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Statut 401 : les commandes sont privees sans cle d'API\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
