@@ -13,3 +13,6 @@ sauvegardes/*.tmp.sql
 *.log
 .DS_Store
 Thumbs.db
+
+.postman/
+postman/

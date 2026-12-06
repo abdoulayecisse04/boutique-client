@@ -127,6 +127,3 @@ Autres points : aucun secret dans Git (`.env` ignoré, vérifié avec `git grep 
 
 [À rédiger avec ses propres mots. Trame : envoyer les fichiers de WordPress avec le gestionnaire de fichiers ou en SFTP ; créer la base dans cPanel et importer le `.sql` avec phpMyAdmin ; adapter `wp-config.php` (nom de la base, utilisateur, mot de passe, hôte) ; changer l'adresse du site ; activer le certificat HTTPS (Let's Encrypt). **Quand choisir quoi** : cPanel pour un petit site simple, géré par un commerçant ; Docker pour un environnement reproductible, testable et versionné.]
 
-## 10. Bonus réalisés
-
-[Aucun / mise en ligne réelle (adresse) / Flutter / webhook / mini-extension : à compléter]
