@@ -64,10 +64,10 @@ La boutique s'affiche sur http://localhost:8080 avec le thème, les produits et 
 | 6 | Boutique restaurée dans Docker (localhost:8080) | `captures/06-docker.png` |
 | bonus | E-mail de confirmation dans Mailpit | `captures/07-email.png` |
 
-![Accueil](captures/01-accueil.png)
-![Fiche produit](captures/02-fiche-produit.png)
-![Panier](captures/03-panier.png)
-![Commande](captures/04-commande.png)
+![Accueil](captures/01-accueil.jpeg)
+![Fiche produit](captures/02-produit.jpeg)
+![Panier](captures/03-panier.jpeg)
+![Commande](captures/04-paiement.jpeg)
 ![Vue téléphone](captures/05-mobile.png)
 ![Boutique restaurée dans Docker](captures/06-docker.png)
 
