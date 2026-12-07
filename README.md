@@ -70,6 +70,7 @@ La boutique s'affiche sur http://localhost:8080 avec le thème, les produits et 
 ![Commande](captures/04-paiement.jpeg)
 ![Vue téléphone](captures/05-mobile.png)
 ![Boutique restaurée dans Docker](captures/06-docker.png)
+![Configuration-email](captures/07-email.png)
 
 ## 4. Identité et design
 
