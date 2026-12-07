@@ -5,8 +5,6 @@ Client : librairie indépendante à Nantes (fictive). Tous les noms, adresses et
 
 **Groupe** : Rosalie-prisca ELABA-DOUA, Totchegbe AWEKE , Adoulaye Cissé
 
-> Légende : les passages entre [crochets] sont à compléter.
-
 ---
 
 ## 1. Contenu du dépôt
@@ -32,7 +30,7 @@ boutique-client/
 
 1. Cloner le dépôt :
    ```bash
-   git clone [URL-DU-DEPOT]
+   git clone https://github.com/abdoulayecisse04/boutique-client.git
    cd boutique-client
    ```
 2. Créer le fichier `.env` à partir de l'exemple, puis y mettre des mots de passe au choix :
@@ -42,16 +40,17 @@ boutique-client/
    Variables : `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_ROOT_PASSWORD`.
 3. Lancer la restauration avec la date de la sauvegarde présente dans `sauvegardes/` :
    ```bash
-   bash scripts/restauration.sh [AAAA-MM-JJ]
+   bash scripts/restauration.sh 2026-12-07
    ```
 4. Ouvrir http://localhost:8080 : la boutique s'affiche avec ses produits, ses images et son thème.
-5. Administration : http://localhost:8080/wp-admin (identifiants de démonstration : [à indiquer en classe, jamais dans le dépôt]).
+5. Administration : http://localhost:8080/wp-admin.
 
 Les commandes lancées par le script : `docker compose up -d`, `wp db import`, extraction des médias, `wp search-replace 'http://pagesderdre.local' 'http://localhost:8080' --all-tables`, `wp plugin install woocommerce --activate`, `wp theme activate`, `wp rewrite flush`.
 
 Le changement d'adresse se fait avec `wp search-replace`, jamais avec un chercher-remplacer dans le fichier SQL : WordPress stocke des données sérialisées qui cassent si on modifie leur longueur à la main.
 
-**Restauration testée par** : [Prénom Nom] sur sa propre machine, le [date]. Résultat : [OK].
+**Restauration testée par** : Abdoulaye sur sa propre machine, le 04/12. Résultat : [OK].
+La boutique s'affiche sur http://localhost:8080 avec le thème, les produits et les images.
 
 ## 3. Captures d'écran
 
@@ -83,7 +82,7 @@ Le changement d'adresse se fait avec `wp search-replace`, jamais avec un cherche
 ## 5. Sources des images
 
 Les couvertures et visuels de produits sont des images originales créées par le groupe (couvertures fictives aux couleurs de la charte). Détail et textes alternatifs : `charte/sources-images.md`.
-Image principale de « Les Marées de Loire » : [URL Unsplash ou Pexels + photographe].
+Image principale de « Les Marées de Loire » : URL Unsplash et images proprement générées.
 
 ## 6. API (collection Postman)
 
@@ -117,13 +116,20 @@ Autres points : aucun secret dans Git (`.env` ignoré, vérifié avec `git grep 
 - **Où vont les fichiers** : jamais sur le même disque que le site. Par exemple un stockage distant (objet, serveur de sauvegarde) ou un second disque, avec conservation des 7 dernières sauvegardes.
 - **Une sauvegarde jamais restaurée n'est pas une sauvegarde** : voir la restauration testée au point 2.
 
+**Remarque** : le site de développement tourne sous MySQL 8.4 (Local), alors que le Docker utilise MariaDB 11. L'import s'est fait sans erreur.
+
 ### Extension de sauvegarde (bonus)
 
-[UpdraftPlus installé sur le site Local, une sauvegarde lancée.]
+[UpdraftPlus installé sur le site Local, une sauvegarde lancée pour chaque weekend et l'adresse de save est contact@pagesderdre.example.]
 - **Plus que le script** : planification, envoi vers un stockage distant, restauration en un clic.
 - **Moins que le script** : elle dépend d'un WordPress qui démarre encore, alors que le script et Docker reconstruisent le site depuis zéro.
 
 ## 9. Variante : même boutique chez un hébergeur mutualisé (cPanel)
 
-[À rédiger avec ses propres mots. Trame : envoyer les fichiers de WordPress avec le gestionnaire de fichiers ou en SFTP ; créer la base dans cPanel et importer le `.sql` avec phpMyAdmin ; adapter `wp-config.php` (nom de la base, utilisateur, mot de passe, hôte) ; changer l'adresse du site ; activer le certificat HTTPS (Let's Encrypt). **Quand choisir quoi** : cPanel pour un petit site simple, géré par un commerçant ; Docker pour un environnement reproductible, testable et versionné.]
-
+Sur un hébergement mutualisé, on fera ainsi :
+1. Envoyer les fichiers de WordPress (surtout le dossier `wp-content`) par SFTP ou avec le gestionnaire de fichiers de cPanel.
+2. Créer une base de données et un utilisateur dans cPanel, puis importer le fichier `.sql` avec phpMyAdmin.
+3. Modifier `wp-config.php` avec le nom de la base, l'utilisateur, le mot de passe et l'hôte.
+4. Changer l'adresse du site (`siteurl` et `home`), avec un outil qui gère les données sérialisées, et non avec un chercher-remplacer dans le fichier SQL.
+**Quand choisir quoi** : cPanel convient à un petit site simple, géré par un commerçant sans compétences techniques. Docker convient quand on veut un environnement reproductible, testable et versionné, comme pour ce projet.
+5. Activer le certificat HTTPS (Let's Encrypt) dans cPanel.

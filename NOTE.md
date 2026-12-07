@@ -1,7 +1,9 @@
 # Note de cadrage : Les Pages d'Erdre
 
 Projet B3.2 CMS, E-commerce & Mobile. Client : librairie indépendante à Nantes (fictive).
-Groupe : [Prénom Nom], [Prénom Nom], [Prénom Nom].
+
+**Groupe** : Rosalie-prisca ELABA-DOUA, Totchegbe AWEKE , Adoulaye Cissé
+
 
 ## 1. Ce qu'un CMS fait à notre place
 
@@ -67,7 +69,7 @@ Exemple observé : dans Mailpit, l'e-mail « La commande n°108 a été annulée
 
 ## 4. Notre arbitrage : WooCommerce plutôt que du sur-mesure
 
-1. **Délai** : tout ce que le sujet demande (12 produits, TVA à deux taux, deux livraisons, deux paiements, code promo, e-mails, API) a été configuré en [X] jours de travail. Reconstruire le panier, la TVA, les statuts et les e-mails à la main avec Strapi et Flutter nous a pris [Y] semaines au projet précédent pour un périmètre plus petit. *(Compléter avec vos vrais chiffres.)*
+1. **Délai** : tout ce que le sujet demande (12 produits, TVA à deux taux, deux livraisons, deux paiements, code promo, e-mails, API) a été configuré en [2] jours de travail. Reconstruire le panier, la TVA, les statuts et les e-mails à la main avec Strapi et Flutter nous a pris [1] semaines au projet précédent pour un périmètre plus petit. 
 2. **Coût** : WooCommerce et le thème Twenty Twenty-Five sont gratuits, aucune licence à payer. Les seuls coûts réels seraient l'hébergement et la commission du prestataire de paiement (à vérifier sur son site de tarifs, nous étions en mode test).
 3. **Maintenance** : la TVA, le RGPD et la sécurité évoluent, et WooCommerce publie les mises à jour correspondantes (version utilisée : 11.3.1, visible en bas des pages de l'administration). En sur-mesure, tout changement de taux ou de règle serait du code à écrire et à tester par nous.
 4. **Contrepartie assumée** : dépendance aux extensions et aux versions (PHP 8.2, MySQL 8.4, WordPress 7.1). Nous la limitons à deux extensions (WooCommerce et Stripe), nous versionnons le thème, et nous prouvons la reconstruction avec une sauvegarde restaurée dans Docker.
